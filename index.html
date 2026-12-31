@@ -1,0 +1,1169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091e">
+<title>The Everlasting Garden | My Dear Tiya</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700;italic&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --night:#10091e;
+ --purple:#a77bc9;
+ --lavender:#d9b7fa;
+ --pale:#f1e3ff;
+ --muted:#c5b2d6;
+ --glass:rgba(53,32,73,.48);
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+ background:var(--night);
+ color:white;
+ font-family:'Poppins',sans-serif;
+ overflow-x:hidden;
+}
+
+button {font-family:inherit}
+
+#scene {
+ position:fixed;
+ inset:0;
+ z-index:-4;
+ background:
+ radial-gradient(ellipse at 50% 100%,#69418a 0%,transparent 52%),
+ radial-gradient(ellipse at 10% 10%,#432052,transparent 45%),
+ linear-gradient(160deg,#0b0717,#241332,#0c0718);
+}
+
+#stars,#petals {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+}
+
+#stars {z-index:-2}
+#petals {z-index:5}
+
+.star {
+ position:absolute;
+ width:2px;
+ height:2px;
+ background:#fff;
+ border-radius:50%;
+ box-shadow:0 0 9px #e8c8ff;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+ to {opacity:.15;transform:scale(.5)}
+}
+
+.petal {
+ position:absolute;
+ top:-30px;
+ color:#e9caff;
+ animation:fall linear forwards;
+ opacity:.8;
+}
+
+@keyframes fall {
+ to {
+  transform:translate3d(100px,110vh,0) rotate(600deg);
+  opacity:0;
+ }
+}
+
+header {
+ position:absolute;
+ top:0;
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ padding:25px 7%;
+ z-index:3;
+ font-size:9px;
+ letter-spacing:3px;
+ color:#d5b8ec;
+}
+
+.glow-button {
+ border:1px solid #c69be8;
+ border-radius:50px;
+ background:linear-gradient(120deg,#734b91,#412652);
+ padding:15px 30px;
+ letter-spacing:2px;
+ font-size:10px;
+ box-shadow:0 0 25px #9c68bd33;
+ transition:.4s;
+ cursor:pointer;
+ color:white;
+}
+
+.glow-button:hover {
+ transform:translateY(-4px);
+ box-shadow:0 0 35px #c99aff77;
+ background:#8656a4;
+}
+
+/* ENTRANCE */
+
+#entrance {
+ position:fixed;
+ inset:0;
+ z-index:50;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:25px;
+ background:radial-gradient(ellipse,#432353,#120a20 70%);
+ transition:opacity 1.4s,visibility 1.4s;
+}
+
+#entrance.closed {
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.gate {
+ max-width:600px;
+ width:100%;
+}
+
+.gate-symbol {
+ font-size:65px;
+ filter:drop-shadow(0 0 25px #c78df5);
+ animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+ 50% {transform:translateY(-12px)}
+}
+
+.gate h1 {
+ font:italic 65px 'Cormorant Garamond',serif;
+ color:#e8caff;
+ margin:20px 0;
+}
+
+.gate p {
+ color:#cbb7dc;
+ font-size:12px;
+ line-height:2.2;
+ margin-bottom:30px;
+}
+
+/* HERO */
+
+.hero {
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:100px 20px 60px;
+ position:relative;
+}
+
+.hero-content {
+ animation:reveal 2s ease;
+}
+
+@keyframes reveal {
+ from {opacity:0;transform:translateY(30px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.eyebrow {
+ font-size:10px;
+ letter-spacing:6px;
+ color:#d5a9f4;
+ margin-bottom:25px;
+}
+
+.hero h1 {
+ font:400 clamp(75px,14vw,145px)/.9 'Cormorant Garamond',serif;
+ background:linear-gradient(130deg,#fff,#d9b4ff,#9e75c9);
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+}
+
+.hero h1 span {font-style:italic}
+
+.hero-description {
+ max-width:480px;
+ margin:30px auto;
+ color:#d0c0de;
+ font-size:12px;
+ line-height:2.4;
+}
+
+.hero-year {
+ font:400 40px 'Cormorant Garamond',serif;
+ letter-spacing:15px;
+ color:#e3c2ff;
+ margin:25px 0;
+}
+
+.scroll-hint {
+ position:absolute;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ color:#bda1d0;
+ font-size:9px;
+ letter-spacing:4px;
+ animation:float 3s infinite;
+}
+
+/* SECTIONS */
+
+section {
+ width:min(900px,100%);
+ padding:110px 24px;
+ margin:auto;
+ text-align:center;
+}
+
+.overline {
+ font-size:9px;
+ letter-spacing:5px;
+ color:#d1a7ef;
+ margin-bottom:20px;
+}
+
+h2 {
+ font:400 clamp(42px,8vw,68px) 'Cormorant Garamond',serif;
+ margin-bottom:22px;
+}
+
+.body-text {
+ max-width:620px;
+ margin:auto;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2.5;
+}
+
+.ornament {
+ color:#d5a9f5;
+ letter-spacing:12px;
+ margin:35px 0;
+ font-size:18px;
+}
+
+.divider {
+ width:75px;
+ height:1px;
+ background:#d3a5ff;
+ margin:35px auto;
+ box-shadow:0 0 15px #c08bff;
+}
+
+/* GARDEN */
+
+.garden-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+ margin-top:45px;
+}
+
+.flower-card {
+ min-height:210px;
+ border:1px solid #b98ad144;
+ border-radius:22px;
+ padding:28px 18px;
+ background:linear-gradient(145deg,#69417a33,#21132d99);
+ backdrop-filter:blur(12px);
+ transition:.5s;
+ cursor:pointer;
+}
+
+.flower-card:hover {
+ transform:translateY(-7px);
+ border-color:#d8aaff;
+ box-shadow:0 15px 40px #a46fc733;
+}
+
+.flower-card .icon {
+ font-size:42px;
+ margin-bottom:18px;
+ display:block;
+ transition:.5s;
+}
+
+.flower-card:hover .icon {
+ transform:scale(1.2) rotate(10deg);
+}
+
+.flower-card h3 {
+ font:26px 'Cormorant Garamond',serif;
+ color:#e8c9ff;
+ margin-bottom:10px;
+}
+
+.flower-card p {
+ font-size:10px;
+ color:#cbb7d9;
+ line-height:2;
+}
+
+.flower-card .wish {
+ display:none;
+ color:#f0d9ff;
+ margin-top:15px;
+ font-style:italic;
+ font-size:11px;
+ line-height:2;
+}
+
+.flower-card.active .wish {
+ display:block;
+ animation:reveal 1s;
+}
+
+/* CONSTELLATION */
+
+.constellation {
+ position:relative;
+ height:360px;
+ margin:40px auto;
+ max-width:600px;
+ border:1px solid #b28acb44;
+ border-radius:50%;
+ background:radial-gradient(ellipse,#58366b44,transparent 70%);
+}
+
+.constellation:before {
+ content:"";
+ position:absolute;
+ inset:15%;
+ border:1px solid #c49bdb33;
+ border-radius:50%;
+}
+
+.constellation:after {
+ content:"";
+ position:absolute;
+ inset:29%;
+ border:1px solid #c49bdb22;
+ border-radius:50%;
+}
+
+.constellation-star {
+ position:absolute;
+ background:#f5e6ff;
+ width:12px;
+ height:12px;
+ border:0;
+ border-radius:50%;
+ box-shadow:0 0 20px 5px #d5a5ff88;
+ transition:.3s;
+ z-index:2;
+}
+
+.constellation-star:hover {
+ transform:scale(1.8);
+}
+
+.c1 {left:20%;top:25%}
+.c2 {left:72%;top:20%}
+.c3 {left:50%;top:50%}
+.c4 {left:25%;top:75%}
+.c5 {left:78%;top:75%}
+
+.star-message {
+ min-height:45px;
+ margin-top:20px;
+ color:#e6caff;
+ font:italic 22px 'Cormorant Garamond',serif;
+}
+
+/* LETTER */
+
+.letter-area {
+ background:linear-gradient(135deg,#36214399,#160e22);
+ border:1px solid #a67bc1;
+ border-radius:25px;
+ padding:35px 22px;
+ margin-top:40px;
+ box-shadow:0 15px 60px #0004;
+}
+
+.envelope {
+ width:120px;
+ height:90px;
+ margin:25px auto;
+ background:#b28acb;
+ border-radius:5px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:40px;
+ cursor:pointer;
+ box-shadow:0 0 35px #bb8bd566;
+ transition:.4s;
+}
+
+.envelope:hover {
+ transform:scale(1.08) rotate(-3deg);
+}
+
+.letter-content {
+ display:none;
+ text-align:left;
+ max-width:550px;
+ margin:25px auto 0;
+ padding:30px 22px;
+ background:#eee0f0;
+ color:#49304d;
+ border-radius:8px;
+ font:19px/2 'Cormorant Garamond',serif;
+}
+
+.letter-content.show {
+ display:block;
+ animation:reveal 1s;
+}
+
+/* COUNTDOWN */
+
+.timer {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:13px;
+ margin:40px 0;
+}
+
+.timer-box {
+ width:100px;
+ padding:23px 8px;
+ background:#714a8133;
+ border:1px solid #b58bce66;
+ border-radius:15px;
+}
+
+.timer-box strong {
+ display:block;
+ font-size:30px;
+ color:#e1c1ff;
+ font-weight:400;
+}
+
+.timer-box small {
+ font-size:9px;
+ letter-spacing:2px;
+ color:#c5a8d8;
+}
+
+/* SECRET */
+
+.secret-box {
+ border:1px solid #c69bdf66;
+ background:linear-gradient(135deg,#59376d88,#1b102b);
+ padding:45px 20px;
+ border-radius:24px;
+}
+
+.secret-box .gift {
+ font-size:65px;
+ margin-bottom:20px;
+}
+
+.secret-text {
+ display:none;
+ max-width:520px;
+ margin:25px auto 0;
+ font:italic 24px/1.9 'Cormorant Garamond',serif;
+ color:#f1dcff;
+}
+
+.secret-text.show {
+ display:block;
+ animation:reveal 1.5s;
+}
+
+/* FINAL */
+
+.ending {
+ min-height:80vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:radial-gradient(ellipse,#69417a44,transparent 70%);
+}
+
+.ending h2 {
+ font-size:clamp(55px,10vw,95px);
+ line-height:1.05;
+ color:#e8c9ff;
+}
+
+footer {
+ text-align:center;
+ padding:35px;
+ color:#a98db9;
+ font-size:9px;
+ letter-spacing:3px;
+}
+
+#fireworks {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:40;
+}
+
+@media(max-width:550px) {
+ header {padding:20px 5%;font-size:8px}
+ .gate h1 {font-size:57px}
+ .garden-grid {gap:10px}
+ .flower-card {padding:24px 12px;min-height:195px}
+ section {padding:85px 20px}
+ .constellation {height:290px}
+ .letter-content {font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="scene"></div>
+<div id="stars"></div>
+<div id="petals"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- MAGICAL ENTRANCE -->
+
+<div id="entrance">
+ <div class="gate">
+  <div class="gate-symbol">🪻</div>
+  <div class="overline">A SECRET PLACE · 2027</div>
+  <h1>Welcome, Tiya.</h1>
+  <p>
+   Beyond this little doorway lies a garden<br>
+   filled with wishes, starlight and surprises.<br>
+   This evening, it belongs to you.
+  </p>
+  <button class="glow-button" onclick="enterGarden()">
+   OPEN THE GARDEN ✧
+  </button>
+ </div>
+</div>
+
+<header>
+ <span>TIYA'S GARDEN</span>
+ <span>EST. WITH WISHES · 2027</span>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">✧ THE NIGHT OF NEW BEGINNINGS ✧</div>
+
+  <h1>Everlasting<br><span>Garden.</span></h1>
+
+  <p class="hero-description">
+   Somewhere beneath the velvet sky,<br>
+   where lavender meets the moonlight,<br>
+   a thousand little wishes are blooming.
+   <br><br>
+   And one of them carries your name.
+  </p>
+
+  <div class="hero-year">2027</div>
+
+  <button class="glow-button"
+   onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+   DISCOVER YOUR GARDEN ↓
+  </button>
+ </div>
+
+ <div class="scroll-hint">SCROLL TO EXPLORE ✧</div>
+</div>
+
+<!-- INTRODUCTION -->
+
+<section id="welcome">
+ <div class="overline">I · THE FIRST BLOOM</div>
+ <h2>My Dear Tiya.</h2>
+ <div class="ornament">✧ ❀ ✧</div>
+
+ <p class="body-text">
+  Another chapter has come to an end.
+  Some pages were filled with laughter,
+  some with lessons, and some with moments
+  that will remain quietly tucked away in memory.
+  <br><br>
+  But a new chapter is waiting.
+  And I hope its pages are filled with
+  everything beautiful that life has to offer.
+  <br><br>
+  This little garden is a collection of wishes,
+  each one carefully planted for you.
+  <br><br>
+  Welcome to 2027.
+ </p>
+</section>
+
+<!-- INTERACTIVE FLOWERS -->
+
+<section>
+ <div class="overline">II · THE GARDEN OF WISHES</div>
+ <h2>Choose your flowers.</h2>
+
+ <p class="body-text">
+  Six flowers. Six wishes.
+  Each one has a little message hidden inside.
+  Tap to let them bloom.
+ </p>
+
+ <div class="garden-grid">
+
+  <div class="flower-card" onclick="bloom(this)">
+   <span class="icon">🌷</span>
+   <h3>Happiness</h3>
+   <p>For the days that deserve a smile.</p>
+   <div class="wish">
+    May you find reasons to smile even
+    on the most ordinary days.
+   </div>
+  </div>
+
+  <div class="flower-card" onclick="bloom(this)">
+   <span class="icon">🪻</span>
+   <h3>Peace</h3>
+   <p>For the quiet corners of your heart.</p>
+   <div class="wish">
+    May you find calm in the middle of
+    life's busiest moments.
+   </div>
+  </div>
+
+  <div class="flower-card" onclick="bloom(this)">
+   <span class="icon">🌸</span>
+   <h3>Growth</h3>
+   <p>For everything you are becoming.</p>
+   <div class="wish">
+    May you discover new strengths and
+    celebrate every little victory.
+   </div>
+  </div>
+
+  <div class="flower-card" onclick="bloom(this)">
+   <span class="icon">🦋</span>
+   <h3>Adventure</h3>
+   <p>For the places yet to be discovered.</p>
+   <div class="wish">
+    May unexpected adventures become
+    your favourite stories.
+   </div>
+  </div>
+
+  <div class="flower-card" onclick="bloom(this)">
+   <span class="icon">🌹</span>
+   <h3>Love</h3>
+   <p>For the people who make life warmer.</p>
+   <div class="wish">
+    May you always be surrounded by
+    kindness, care and genuine affection.
+   </div>
+  </div>
+
+  <div class="flower-card" onclick="bloom(this)">
+   <span class="icon">⭐</span>
+   <h3>Dreams</h3>
+   <p>For the things you wish to achieve.</p>
+   <div class="wish">
+    May the dreams you carry find
+    their way into beautiful realities.
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- CONSTELLATION -->
+
+<section>
+ <div class="overline">III · THE LITTLE OBSERVATORY</div>
+ <h2>Five stars for you.</h2>
+
+ <p class="body-text">
+  Every star holds a little wish.
+  Discover them one by one.
+ </p>
+
+ <div class="constellation">
+
+  <button class="constellation-star c1"
+   aria-label="First star"
+   onclick="starWish(0)"></button>
+
+  <button class="constellation-star c2"
+   aria-label="Second star"
+   onclick="starWish(1)"></button>
+
+  <button class="constellation-star c3"
+   aria-label="Third star"
+   onclick="starWish(2)"></button>
+
+  <button class="constellation-star c4"
+   aria-label="Fourth star"
+   onclick="starWish(3)"></button>
+
+  <button class="constellation-star c5"
+   aria-label="Fifth star"
+   onclick="starWish(4)"></button>
+
+ </div>
+
+ <div class="star-message" id="starMessage">
+  Touch a star to discover its wish ✧
+ </div>
+
+ <p class="body-text" style="margin-top:20px;font-size:10px">
+  FIVE STARS · FIVE LITTLE PROMISES OF HOPE
+ </p>
+</section>
+
+<!-- LETTER -->
+
+<section>
+ <div class="overline">IV · A LETTER UNDER THE MOON</div>
+ <h2>A little letter.</h2>
+
+ <p class="body-text">
+  Some wishes are too beautiful to leave unspoken.
+  There's one waiting inside.
+ </p>
+
+ <div class="letter-area">
+
+  <div style="font-size:12px;letter-spacing:3px;color:#d8b4f0">
+   SEALED WITH WARM WISHES
+  </div>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+   💌
+  </div>
+
+  <p style="font-size:10px;letter-spacing:2px;color:#d7b5f1">
+   TAP TO OPEN YOUR LETTER
+  </p>
+
+  <div class="letter-content" id="letterContent">
+
+   <h3 style="font-size:28px;margin-bottom:15px">
+    My Dear Tiya,
+   </h3>
+
+   As another year quietly turns its final page,
+   I hope you take a moment to appreciate
+   how far you've come.
+
+   <br><br>
+
+   Life is a collection of little things.
+   Unexpected laughter, beautiful afternoons,
+   conversations that last longer than expected,
+   and moments that somehow become memories.
+
+   <br><br>
+
+   I hope this coming year brings you
+   more of those beautiful moments.
+   I hope you discover places you've never seen,
+   achieve things you once only imagined,
+   and find happiness in unexpected corners.
+
+   <br><br>
+
+   Never feel that you have to rush through
+   your own journey. Every flower blooms
+   in its own season.
+
+   <br><br>
+
+   May your days be colourful,
+   your dreams remain limitless,
+   and your heart always have room for wonder.
+
+   <br><br>
+
+   Thank you for being a part of this little
+   collection of memories.
+
+   <br><br>
+
+   Here's to another year of possibilities.
+
+   <br><br>
+
+   <strong>Happy New Year, My Dear Tiya.</strong>
+
+   <br><br>
+
+   With warmest wishes,<br>
+   Someone cheering for you. 💜
+
+  </div>
+ </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section>
+ <div class="overline">V · THE CLOCK OF TOMORROW</div>
+ <h2>A new year awaits.</h2>
+
+ <p class="body-text">
+  Every second brings another possibility.
+ </p>
+
+ <div class="timer">
+
+  <div class="timer-box">
+   <strong id="days">00</strong>
+   <small>DAYS</small>
+  </div>
+
+  <div class="timer-box">
+   <strong id="hours">00</strong>
+   <small>HOURS</small>
+  </div>
+
+  <div class="timer-box">
+   <strong id="minutes">00</strong>
+   <small>MINUTES</small>
+  </div>
+
+  <div class="timer-box">
+   <strong id="seconds">00</strong>
+   <small>SECONDS</small>
+  </div>
+
+ </div>
+
+ <p class="body-text" id="countText">
+  Waiting for a beautiful new beginning...
+ </p>
+</section>
+
+<!-- SECRET GIFT -->
+
+<section>
+ <div class="overline">VI · THE SECRET CHAMBER</div>
+ <h2>Something is waiting.</h2>
+
+ <p class="body-text">
+  Every garden has a secret.
+  This one has a little surprise for you.
+ </p>
+
+ <div class="secret-box">
+
+  <div class="gift">🎁</div>
+
+  <p class="body-text">
+   A little something hidden beneath
+   the lavender moonlight.
+  </p>
+
+  <button class="glow-button" onclick="revealSecret()">
+   UNWRAP YOUR SURPRISE ✧
+  </button>
+
+  <div class="secret-text" id="secretText">
+   My Dear Tiya,
+
+   <br><br>
+
+   If I could plant one thing in this garden
+   that would remain forever, it would be
+   a little reminder that you deserve
+   beautiful things in life.
+
+   <br><br>
+
+   May your 2027 be a masterpiece of
+   laughter, wonderful friendships,
+   unforgettable adventures and dreams
+   slowly turning into reality.
+
+   <br><br>
+
+   And whenever life feels ordinary,
+   remember that even the smallest flowers
+   can make an entire garden beautiful.
+
+   <br><br>
+
+   This little garden will always be
+   a reminder of the wishes sent your way.
+
+   <br><br>
+
+   HAPPY NEW YEAR! 🪻
+  </div>
+
+ </div>
+</section>
+
+<!-- FINAL CELEBRATION -->
+
+<section class="ending">
+
+ <div class="overline">VII · THE LAST PAGE OF THIS LITTLE FAIRYTALE</div>
+
+ <h2>
+  Keep<br>
+  <i>Blooming.</i>
+ </h2>
+
+ <div class="ornament">✧ 🪻 ✧</div>
+
+ <p class="body-text">
+  Even the longest winters eventually
+  give way to spring.
+  <br><br>
+  May this be your season of blooming.
+  <br><br>
+  May the stars guide you toward beautiful things,
+  and may happiness find you wherever you go.
+  <br><br>
+  <strong style="color:#e8c9ff">
+   Happy New Year 2027, My Dear Tiya.
+  </strong>
+ </p>
+
+ <button class="glow-button" style="margin-top:35px"
+  onclick="celebrate()">
+  LIGHT UP THE NIGHT ✨
+ </button>
+
+</section>
+
+</main>
+
+<footer>
+ A LITTLE MIDNIGHT MAGIC · MADE FOR TIYA · 2027
+ <br><br>
+ ✧ MAY YOUR GARDEN ALWAYS BLOOM ✧
+</footer>
+
+<script>
+
+// CREATE STARS
+const starArea=document.getElementById("stars");
+
+for(let i=0;i<160;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ s.style.animationDuration=(1.5+Math.random()*3)+"s";
+ starArea.appendChild(s);
+}
+
+// FLOATING PETALS
+const petalArea=document.getElementById("petals");
+const symbols=["✿","❀","✧","❋","✾"];
+
+function createPetal(){
+ const p=document.createElement("div");
+ p.className="petal";
+ p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ p.style.left=Math.random()*100+"%";
+ p.style.fontSize=(12+Math.random()*16)+"px";
+ p.style.animationDuration=(8+Math.random()*9)+"s";
+ petalArea.appendChild(p);
+ setTimeout(()=>p.remove(),18000);
+}
+
+setInterval(createPetal,700);
+
+// ENTER GARDEN
+function enterGarden(){
+ document.getElementById("entrance").classList.add("closed");
+ setTimeout(()=>celebrate(),700);
+}
+
+// FLOWER INTERACTIONS
+function bloom(card){
+ card.classList.toggle("active");
+ if(card.classList.contains("active")){
+  card.querySelector(".icon").textContent="✨";
+  setTimeout(()=>{
+   if(card.classList.contains("active")){
+    card.querySelector(".icon").textContent=
+    card.dataset.original || card.querySelector(".icon").textContent;
+   }
+  },1000);
+ }
+}
+
+// CONSTELLATION MESSAGES
+const wishes=[
+ "May happiness find you in every season. ✧",
+ "May every new day bring something beautiful. ✧",
+ "May your dreams always have somewhere to go. ✧",
+ "May you find courage in every new beginning. ✧",
+ "May your life be filled with wonderful memories. ✧"
+];
+
+function starWish(index){
+ document.getElementById("starMessage").textContent=wishes[index];
+ burst(
+  window.innerWidth/2,
+  window.innerHeight/2,
+  25
+ );
+}
+
+// ENVELOPE
+function openLetter(){
+ const letter=document.getElementById("letterContent");
+ letter.classList.toggle("show");
+
+ document.getElementById("envelope").textContent=
+ letter.classList.contains("show")?"📖":"💌";
+}
+
+// SECRET GIFT
+function revealSecret(){
+ const secret=document.getElementById("secretText");
+ secret.classList.toggle("show");
+ if(secret.classList.contains("show"))celebrate();
+}
+
+// NEW YEAR COUNTDOWN: NEPAL TIME
+function updateCountdown(){
+
+ const target=new Date("2027-01-01T00:00:00+05:45");
+ const diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("countText").textContent=
+  "Welcome to 2027, My Dear Tiya! 💜";
+
+  ["days","hours","minutes","seconds"].forEach(id=>{
+   document.getElementById(id).textContent="00";
+  });
+
+  return;
+ }
+
+ document.getElementById("days").textContent=
+ Math.floor(diff/86400000);
+
+ document.getElementById("hours").textContent=
+ Math.floor(diff/3600000)%24;
+
+ document.getElementById("minutes").textContent=
+ Math.floor(diff/60000)%60;
+
+ document.getElementById("seconds").textContent=
+ Math.floor(diff/1000)%60;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// FIREWORKS ENGINE
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resize();
+
+window.addEventListener("resize",resize);
+
+let particles=[];
+
+function burst(x,y,count=75){
+
+ const palette=["#ffffff","#d5a5ff","#a36ed9","#f0caff","#e5b5ff"];
+
+ for(let i=0;i<count;i++){
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*5+1;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:100,
+   color:palette[Math.floor(Math.random()*palette.length)]
+  });
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.035;
+  p.life--;
+
+  ctx.globalAlpha=Math.max(0,p.life/100);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+
+  if(p.life<=0)particles.splice(i,1);
+ });
+
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+
+animate();
+
+function celebrate(){
+ for(let i=0;i<10;i++){
+  setTimeout(()=>{
+   burst(
+    Math.random()*canvas.width,
+    Math.random()*canvas.height*.65
+   );
+  },i*220);
+ }
+}
+
+// INITIAL SPARKLES
+setTimeout(()=>{
+ burst(window.innerWidth*.5,window.innerHeight*.3,45);
+},1800);
+
+</script>
+</body>
+</html>
